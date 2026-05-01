@@ -6,7 +6,7 @@
 tools. The difference is that `gomodtool` will manage each tool on its own
 Go module.
 
-## Installattion
+## Installation
 
 Installing `gomodtool` itself:
 
