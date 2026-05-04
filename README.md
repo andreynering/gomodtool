@@ -62,12 +62,12 @@ These module will live in your local `.gomodtool` directory.
 You'll see something like this:
 
 ```
-.gomodtool/task.mod
-.gomodtool/task.sum
-.gomodtool/gofumpt.mod
-.gomodtool/gofumpt.sum
-.gomodtool/golangci-lint.mod
-.gomodtool/golangci-lint.sum
+.gomodtool/task/go.mod
+.gomodtool/task/go.sum
+.gomodtool/gofumpt/go.mod
+.gomodtool/gofumpt/go.sum
+.gomodtool/golangci-lint/go.mod
+.gomodtool/golangci-lint/go.sum
 ```
 
 ## Why?

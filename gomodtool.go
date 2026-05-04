@@ -47,7 +47,7 @@ func newRunnerFromBinaryName(binaryName string) (*runner, error) {
 }
 
 func (r *runner) setup() error {
-	r.modFile = filepath.Join(gomodtoolDir, r.binaryName+".mod")
+	r.modFile = filepath.Join(gomodtoolDir, r.binaryName, "go.mod")
 
 	var err error
 	r.goVersion, err = currentModuleGoVersion()
@@ -102,8 +102,9 @@ func (r *runner) runCmd(program string, args ...string) error {
 }
 
 func (r *runner) mkdirAll() error {
-	if err := os.MkdirAll(gomodtoolDir, 0o755); err != nil {
-		return fmt.Errorf(`gomodtool: unable to create "%s" directory: %w`, gomodtoolDir, err)
+	dir := filepath.Dir(r.modFile)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return fmt.Errorf(`gomodtool: unable to create "%s" directory: %w`, dir, err)
 	}
 	return nil
 }
